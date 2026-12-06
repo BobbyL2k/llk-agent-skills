@@ -46,7 +46,7 @@ One row per skill (a generic+dsh pair shares one row: Library says "generic + ds
 
 ## 5. Report install state honestly
 
-The import only touches the repo. Offer the symlink from `install-skill-library` as a separate step, and flag the shadowing trap: a same-name copy still living in the **source project's** `.agents/skills` (rank 200) beats the library install (400/500) inside that project — recommend the user delete the original or replace it with a symlink to the library copy.
+The import only touches this repo — the source project keeps its original, untouched. Offer the symlink from `install-skill-library` as a separate install step. Informational, not a to-do: while the source project keeps its own copy, that copy (project rank 200) outranks the library install inside that project; only the user can decide what happens to it.
 
 ## 6. Stop at an unstaged tree
 
