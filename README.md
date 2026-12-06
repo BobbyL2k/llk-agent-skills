@@ -35,6 +35,14 @@ ln -s "$PWD/skill-library/dsh/python-dev"       ~/.dsh/skills/python-dev
 
 Lower rank wins a name collision, so a `dsh/` skill in `~/.dsh/skills` overrides the `generic/` copy in `~/.agents/skills` with no configuration. Symlinks mean `git pull` updates everything; DSH picks up new links and edits live, other harnesses at next session start. Full details in the [`install-skill-library`](.agents/skills/install-skill-library/SKILL.md) skill.
 
+## Contributions
+
+These are personal skills tuned to my own workflow, so I'm not accepting contributions — no pull requests, please. Issues pointing out broken instructions are still welcome. Fork away: the code is MIT-licensed.
+
+## License
+
+[MIT](LICENSE)
+
 ## Developed by
 
 Anuruth Lertpiya
