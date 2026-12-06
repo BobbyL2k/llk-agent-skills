@@ -1,32 +1,39 @@
 # L2k Agent Skills
 
-Personal agent skills for coding harnesses (DeepSeek Harness, Claude Code, Codex, OpenCode).
-
-## Skills
-
-| Skill | What it does |
-|---|---|
-| [`git-workflow`](skills/git-workflow/SKILL.md) | Keeps the git index under human review: agents leave changes unstaged, never bulk-stage or self-commit, and follow a `[AI]`-tagged Conventional-Commits format. |
+Personal agent skills for coding harnesses.
 
 ## Layout
 
 ```
-skills/<name>/SKILL.md   # one directory per skill, with YAML frontmatter (name, description)
+skill-library/generic/<name>/SKILL.md   # harness-agnostic skills — install anywhere
+skill-library/dsh/<name>/SKILL.md       # DSH-specific skills and overrides — DSH only
+.agents/skills/<name>/SKILL.md          # repo skills: how to operate THIS repo (never installed globally)
 ```
 
-## Install
+## Skill libraries
 
-Symlink a skill directory into your harness's skills directory. Symlinks keep the skill up to date on every `git pull`, with no reinstall.
+Skills **in** this repo teach agents to work on this repo. Skills **for your environment** live in the libraries:
+
+| Library | Skill | What it does |
+|---|---|---|
+| generic | [`git-workflow`](skill-library/generic/git-workflow/SKILL.md) | Keeps the git index under human review: agents leave changes unstaged, never bulk-stage or self-commit, and follow a `[AI]`-tagged Conventional-Commits format. |
+| dsh | [`python-dev`](skill-library/dsh/python-dev/SKILL.md) | Python development conventions: uv as the default toolchain, with the `UV_CACHE_DIR` workaround for the DSH file sandbox. |
+
+Install by **symlink** — the install directory decides the audience, and DSH's discovery rank makes the override work:
+
+| Link into | Seen by | Rank |
+|---|---|---|
+| `~/.agents/skills/` | every harness (DSH, Claude Code, Codex, OpenCode) | 500 |
+| `~/.dsh/skills/` | DSH only | 400 |
+
+From the repo root:
 
 ```sh
-# All harnesses that read the shared ~/.agents/skills
-ln -s "$PWD/skills/git-workflow" ~/.agents/skills/git-workflow
-
-# Claude Code only
-ln -s "$PWD/skills/git-workflow" ~/.claude/skills/git-workflow
+ln -s "$PWD/skill-library/generic/git-workflow" ~/.agents/skills/git-workflow
+ln -s "$PWD/skill-library/dsh/python-dev"       ~/.dsh/skills/python-dev
 ```
 
-Start a new session afterwards — skills are discovered at session start.
+Lower rank wins a name collision, so a `dsh/` skill in `~/.dsh/skills` overrides the `generic/` copy in `~/.agents/skills` with no configuration. Symlinks mean `git pull` updates everything; DSH picks up new links and edits live, other harnesses at next session start. Full details in the [`install-skill-library`](.agents/skills/install-skill-library/SKILL.md) skill.
 
 ## Developed by
 
