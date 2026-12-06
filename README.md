@@ -18,6 +18,7 @@ Skills **in** this repo teach agents to work on this repo. Skills **for your env
 |---|---|---|
 | generic | [`git-workflow`](skill-library/generic/git-workflow/SKILL.md) | Keeps the git index under human review: agents leave changes unstaged, never bulk-stage or self-commit, and follow a `[AI]`-tagged Conventional-Commits format. |
 | generic + dsh | [`python-dev`](skill-library/generic/python-dev/SKILL.md), [dsh override](skill-library/dsh/python-dev/SKILL.md) | Python development conventions: uv as the default toolchain. The dsh copy adds the `UV_CACHE_DIR` workaround for the DSH file sandbox and wins in DSH. |
+| dsh | [`lead`](skill-library/dsh/lead/SKILL.md) | Project-lead workflow: requirements in `docs/reqs/` with stable IDs, design forks settled with named interpretations, one continued subagent under dispatch briefs, and review that re-runs gates and re-probes fixes before accepting. |
 
 Install by **symlink** — the install directory decides the audience, and DSH's discovery rank makes the override work:
 
